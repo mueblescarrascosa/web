@@ -347,8 +347,9 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 }
 .contenido .wp-block-group:has(> h3 + figure) > * { width: auto; max-width: none; margin: 0; }
 .contenido .wp-block-group:has(> h3 + figure) > h3 { grid-area: titulo; font-size: clamp(1.6rem, 2.8vw, 2.4rem) !important; line-height: 1.05 !important; letter-spacing: -.03em; margin-bottom: 1rem; }
-.contenido .wp-block-group:has(> h3 + figure) > figure { grid-area: foto; }
+.contenido .wp-block-group:has(> h3 + figure) > figure { grid-area: foto; align-self: center; }
 .contenido .wp-block-group:has(> h3 + figure) > p { grid-area: texto; color: var(--suave); }
+.contenido .wp-block-group:has(> h3 + figure) > .texto { grid-area: texto; color: var(--suave); } .contenido .wp-block-group:has(> h3 + figure) > .texto p { margin: 0; } .contenido .wp-block-group:has(> h3 + figure) > .texto p + p { margin-top: .9rem; }
 .contenido .wp-block-group:has(> h3 + figure):nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-areas: '. foto' 'titulo foto' 'texto foto' '. foto'; }
 /* Mismo alto para una foto o para dos */
 .contenido .wp-block-group:has(> h3 + figure) > .wp-block-gallery { grid-template-columns: 1fr 1fr; }
@@ -359,9 +360,14 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .contenido .wp-block-group:has(> h3 + figure) > .wp-block-image figcaption { position: absolute; inset: auto 0 0; margin: 0; padding: 2.5rem 1rem .9rem; color: var(--fuerte); background: linear-gradient(transparent, rgb(0 0 0 / .78)); opacity: 0; transition: .35s var(--t); }
 .contenido .wp-block-group:has(> h3 + figure) > .wp-block-image:hover figcaption { opacity: 1; }
 @media (hover: none) { .contenido .wp-block-group:has(> h3 + figure) > .wp-block-image figcaption { opacity: 1; } }
+/* Fichas con foto vertical (puertas, armarios): marco alto para que no se corte la pieza */
+.contenido .wp-block-group.trabajo-alto:has(> h3 + figure), .contenido .wp-block-group.trabajo-alto:has(> h3 + figure):nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.contenido .wp-block-group.trabajo-alto:has(> h3 + figure) > .wp-block-image img { aspect-ratio: 4 / 5; }
+.contenido .trabajo + .wp-block-gallery { margin-top: clamp(3rem, 7vw, 5rem); }
 @media (max-width: 860px) {
   .contenido .wp-block-group:has(> h3 + figure), .contenido .wp-block-group:has(> h3 + figure):nth-child(even) {
     grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: 'foto' 'titulo' 'texto'; }
+  .contenido .wp-block-group.trabajo-alto:has(> h3 + figure), .contenido .wp-block-group.trabajo-alto:has(> h3 + figure):nth-child(even) { grid-template-columns: 1fr; }
   .contenido .wp-block-group:has(> h3 + figure) > figure { margin-bottom: 1.4rem; }
   .contenido .wp-block-group:has(> h3 + figure) > .wp-block-gallery { gap: .5rem; }
 }
